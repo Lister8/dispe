@@ -37,6 +37,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'patients',
+    'inventory',
+    'prescriptions',
+    'billing',
+    'staff',
 ]
 
 MIDDLEWARE = [
@@ -120,3 +125,7 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# New authentication settings
+LOGIN_REDIRECT_URL = 'dashboard'
+LOGIN_URL = 'hospital_website'
+LOGOUT_REDIRECT_URL = 'hospital_website'
