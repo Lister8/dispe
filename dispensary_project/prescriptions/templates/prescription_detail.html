@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Prescription Details</h2>
+<ul>
+    <li>ID: {{ prescription.id }}</li>
+    <li>Patient: {{ prescription.patient }}</li>
+    <li>Doctor: {{ prescription.doctor }}</li>
+    <li>Medication: {{ prescription.medication }}</li>
+    <li>Dosage: {{ prescription.dosage }}</li>
+    <li>Date Issued: {{ prescription.date_issued }}</li>
+    <li>Status: {{ prescription.status }}</li>
+</ul>
+<a href="{% url 'prescription_list' %}">Back to Prescription List</a>
+{% endblock %}

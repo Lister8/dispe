@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Prescription List</h2>
+<ul>
+    {% for prescription in prescriptions %}
+        <li>
+            <a href="{% url 'prescription_detail' prescription.id %}">
+                Prescription #{{ prescription.id }} for {{ prescription.patient }}
+            </a>
+        </li>
+    {% empty %}
+        <li>No prescriptions found.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'prescription_create' %}">Create New Prescription</a>
+{% endblock %}
