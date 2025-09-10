@@ -16,13 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('accounts/', include('django.contrib.auth.urls')),  # Django auth URLs
+    path('', auth_views.LoginView.as_view(), name='login'),  # Root URL is login
+    path('billing/', include('billing.urls')),
     path('inventory/', include('inventory.urls')),
     path('patients/', include('patients.urls')),
     path('prescriptions/', include('prescriptions.urls')),
     path('staff/', include('staff.urls')),
-    path('billing/', include('billing.urls')),  # Add if billing app has urls.py
-    path('', include('django.contrib.auth.urls')),  # For authentication templates
 ]

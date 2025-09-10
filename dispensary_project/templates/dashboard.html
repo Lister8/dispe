@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Dispensary Management System{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow p-8">
+    <h1 class="text-3xl font-bold mb-4 text-blue-700">Welcome to the Dispensary Management System</h1>
+    <p class="mb-6 text-gray-700">
+        Use the navigation above to access patients, inventory, billing, prescriptions, and staff management.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="{% url 'patient_list' %}" class="block bg-blue-100 hover:bg-blue-200 rounded p-6 text-center font-semibold text-blue-800 shadow">
+            Patients
+        </a>
+        <a href="{% url 'item_list' %}" class="block bg-green-100 hover:bg-green-200 rounded p-6 text-center font-semibold text-green-800 shadow">
+            Inventory
+        </a>
+        <a href="{% url 'invoice_list' %}" class="block bg-yellow-100 hover:bg-yellow-200 rounded p-6 text-center font-semibold text-yellow-800 shadow">
+            Billing
+        </a>
+        <a href="{% url 'prescription_list' %}" class="block bg-purple-100 hover:bg-purple-200 rounded p-6 text-center font-semibold text-purple-800 shadow">
+            Prescriptions
+        </a>
+        <a href="{% url 'staff_list' %}" class="block bg-pink-100 hover:bg-pink-200 rounded p-6 text-center font-semibold text-pink-800 shadow">
+            Staff
+        </a>
+    </div>
+</div>
