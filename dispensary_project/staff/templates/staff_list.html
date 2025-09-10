@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Staff List</h2>
+<ul>
+    {% for staff in staff_list %}
+        <li>
+            <a href="{% url 'staff_detail' staff.id %}">{{ staff.name }} ({{ staff.role }})</a>
+        </li>
+    {% empty %}
+        <li>No staff members found.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'staff_create' %}">Add New Staff Member</a>
+{% endblock %}

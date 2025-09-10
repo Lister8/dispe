@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Staff Details</h2>
+<ul>
+    <li>Name: {{ staff.name }}</li>
+    <li>Role: {{ staff.role }}</li>
+    <li>Email: {{ staff.email }}</li>
+    <li>Phone: {{ staff.phone }}</li>
+    <li>Date Joined: {{ staff.date_joined }}</li>
+</ul>
+<a href="{% url 'staff_list' %}">Back to Staff List</a>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Update Staff Member</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Update Staff</button>
+</form>
+<a href="{% url 'staff_list' %}">Back to Staff List</a>
+{%
