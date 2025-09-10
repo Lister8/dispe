@@ -1,8 +1,9 @@
 from django.contrib import admin
-from .models import Staff  # Only import Staff if it exists
+from .models import Staff  # <-- Make sure this line is present
+
 
 @admin.register(Staff)
 class StaffAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'role', 'email', 'date_joined')
-    search_fields = ('name', 'email', 'role')
-    list_filter = ('role', 'date_joined')
+    list_display = ('id', 'name', 'role')  # Use only fields that exist in your Staff model
+    search_fields = ('name', 'role')
+    list_filter = ('role',)

@@ -1,9 +1,8 @@
 from django.contrib import admin
-# Only import models that exist in inventory/models.py
-from .models import Item  # Remove Stock if not defined
+from .models import Item  # Remove Staff
 
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'description', 'quantity', 'price')
+    list_display = ('id', 'name', 'description', 'quantity')
     search_fields = ('name',)
-    list_filter = ('price',)
+    list_filter = ()
