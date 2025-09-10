@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Patient List{% endblock %}
+{% block content %}
+<div class="p-8 bg-white rounded-lg shadow-lg max-w-4xl mx-auto mt-10">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800">Patient List</h2>
+        <a href="{% url 'patient_create_view' %}" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md transition-colors">Add Patient</a>
+    </div>
+    <ul class="space-y-4">
+        {% for patient in patients %}
+        <li class="p-4 bg-gray-50 rounded-lg shadow-sm flex justify-between items-center">
+            <a href="{% url 'patient_detail_view' patient.pk %}" class="text-lg text-blue-600 hover:underline">{{ patient.name }}</a>
+            <span class="text-gray-500">{{ patient.email }}</span>
+        </li>
+        {% empty %}
+        <li class="text-center text-gray-500">No patients found.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

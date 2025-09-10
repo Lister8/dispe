@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Create Patient{% endblock %}
+{% block content %}
+<div class="flex flex-col items-center justify-center p-8 bg-white rounded-lg shadow-lg max-w-lg mx-auto mt-10">
+    <h2 class="text-2xl font-semibold mb-4 text-blue-600">Create Patient</h2>
+    <form method="post" class="space-y-4 w-full">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="space-y-1">
+            <label for="{{ field.id_for_label }}" class="block text-gray-700">{{ field.label }}</label>
+            {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md transition-colors">Create Patient</button>
+    </form>
+</div>
+{% endblock %}
