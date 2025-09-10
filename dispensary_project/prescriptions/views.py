@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.utils import timezone
 from .models import Prescription
@@ -71,3 +71,17 @@ def prescription_list(request):
     """Provides a list of all prescriptions for viewing."""
     prescriptions = Prescription.objects.all().order_by('-date_prescribed')
     return render(request, 'prescriptions/prescription_list.html', {'prescriptions': prescriptions})
+
+@login_required
+@user_passes_test(is_doctor)
+def prescription_update(request, pk):
+    """Handles the updating of existing prescriptions by doctors."""
+    prescription = get_object_or_404(Prescription, pk=pk)
+    if request.method == 'POST':
+        form = PrescriptionForm(request.POST, instance=prescription)
+        if form.is_valid():
+            form.save()
+            return redirect('prescription_detail', pk=pk)
+    else:
+        form = PrescriptionForm(instance=prescription)
+    return render(request, 'prescriptions/prescription_update.html', {'form': form, 'prescription': prescription})

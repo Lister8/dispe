@@ -11,5 +11,5 @@ urlpatterns = [
     # URL to list all payments.
     path('payments/', views.payment_list, name='payment_list'),
     # URL to view the details of a specific payment.
-    path('payments/<int:pk>/', views.s_detail, name='payment_detail'),
+    path('payments/<int:pk>/', views.payment_detail, name='payment_detail'),
 ]

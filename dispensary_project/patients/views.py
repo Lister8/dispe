@@ -95,3 +95,32 @@ def patient_update_view(request, pk):
     else:
         form = PatientForm(instance=patient)
     return render(request, 'patients/patient_update.html', {'form': form})
+
+def patient_list(request):
+    patients = Patient.objects.all()
+    return render(request, 'patients/patient_list.html', {'patients': patients})
+
+def patient_detail(request, pk):
+    patient = get_object_or_404(Patient, pk=pk)
+    return render(request, 'patients/patient_detail.html', {'patient': patient})
+
+def patient_create(request):
+    if request.method == 'POST':
+        form = PatientForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('patient_list')
+    else:
+        form = PatientForm()
+    return render(request, 'patients/patient_create.html', {'form': form})
+
+def patient_update(request, pk):
+    patient = get_object_or_404(Patient, pk=pk)
+    if request.method == 'POST':
+        form = PatientForm(request.POST, instance=patient)
+        if form.is_valid():
+            form.save()
+            return redirect('patient_detail', pk=pk)
+    else:
+        form = PatientForm(instance=patient)
+    return render(request, 'patients/patient_update.html', {'form': form, 'patient': patient})
