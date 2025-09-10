@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Invoice Details</h2>
+<ul>
+    <li>ID: {{ invoice.id }}</li>
+    <li>Customer: {{ invoice.customer }}</li>
+    <li>Amount: {{ invoice.amount }}</li>
+    <li>Date: {{ invoice.date }}</li>
+    <li>Status: {{ invoice.status }}</li>
+</ul>
+<a href="{% url 'invoice_list' %}">Back to Invoice List</a>
+{% endblock %}

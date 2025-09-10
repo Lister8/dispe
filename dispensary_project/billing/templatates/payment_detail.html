@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Payment Details</h2>
+<ul>
+    <li>ID: {{ payment.id }}</li>
+    <li>Invoice: {{ payment.invoice }}</li>
+    <li>Amount: {{ payment.amount }}</li>
+    <li>Date: {{ payment.date }}</li>
+</ul>
+<a href="{% url 'payment_list' %}">Back to Payment List</a>
+{% endblock %}

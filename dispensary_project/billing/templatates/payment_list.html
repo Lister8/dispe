@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Payment List</h2>
+<ul>
+    {% for payment in payments %}
+        <li>
+            <a href="{% url 'payment_detail' payment.id %}">
+                Payment #{{ payment.id }} for Invoice #{{ payment.invoice.id }}
+            </a>
+        </li>
+    {% empty %}
+        <li>No payments found.</li>
+    {% endfor %}

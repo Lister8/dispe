@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Prescription
+from .models import Prescription  # Only import Prescription if it exists
 
 @admin.register(Prescription)
 class PrescriptionAdmin(admin.ModelAdmin):
