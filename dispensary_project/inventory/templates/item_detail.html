@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Item Details</h2>
+<ul>
+    <li>Name: {{ item.name }}</li>
+    <li>Description: {{ item.description }}</li>
+    <li>Quantity: {{ item.quantity }}</li>
+    <li>Price: {{ item.price }}</li>
+</ul>
+<a href="{% url 'inventory:item_list' %}">Back to Item List</a>
+{% endblock %}
