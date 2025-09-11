@@ -1,9 +1,11 @@
+app_name = 'patients'
+
 from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('list/', views.patient_list, name='patient_list'),
+    path('', views.patient_list, name='patient_list'),
     path('create/', views.patient_create, name='patient_create'),
-    path('detail/<int:pk>/', views.patient_detail, name='patient_detail'),
-    path('update/<int:pk>/', views.patient_update, name='patient_update'),
+    path('<int:pk>/', views.patient_detail, name='patient_detail'),
+    path('<int:pk>/edit/', views.patient_update, name='patient_update'),
 ]

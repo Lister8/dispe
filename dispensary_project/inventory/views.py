@@ -22,6 +22,10 @@ def item_create(request):
         form = ItemForm()
     return render(request, 'inventory/item_create.html', {'form': form})
 
+def item_update(request, pk):
+    # Implement your update logic here
+    pass
+
 # STOCK VIEWS (only if you have a Stock model and StockForm)
 
 # Uncomment and adjust if you have a Stock model

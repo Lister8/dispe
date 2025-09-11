@@ -1,3 +1,5 @@
+app_name = 'billing'
+
 from django.urls import path
 from . import views
 

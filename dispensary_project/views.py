@@ -2,7 +2,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
 from django.contrib import messages
 from patients.models import Profile, Patient
-from .forms import CustomUserCreationForm, PatientForm
+from .forms import CustomUserCreationForm
+from patients.forms import PatientForm
 
 
 def dashboard(request):

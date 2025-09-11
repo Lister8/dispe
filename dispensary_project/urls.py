@@ -23,9 +23,9 @@ urlpatterns = [
     path('accounts/', include('django.contrib.auth.urls')),  # Login, logout, password management
     path('register/', views.register, name='register'),      # Registration page
     path('', views.dashboard, name='dashboard'),             # System dashboard (landing page)
-    path('billing/', include('billing.urls')),
-    path('inventory/', include('inventory.urls')),
-    path('patients/', include('patients.urls')),
-    path('prescriptions/', include('prescriptions.urls')),
-    path('staff/', include('staff.urls')),
+    path('billing/', include('billing.urls', namespace='billing')),
+    path('inventory/', include('inventory.urls', namespace='inventory')),
+    path('patients/', include('patients.urls', namespace='patients')),
+    path('prescriptions/', include('prescriptions.urls', namespace='prescriptions')),
+    path('staff/', include('staff.urls', namespace='staff')),
 ]

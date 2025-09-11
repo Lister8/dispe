@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Harmony Hospital{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4 fw-bold text-primary">Dashboard Analytics</h1>
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Patients</h6>
+                    <p class="display-6 fw-bold text-primary">{{ patients_count }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Doctors</h6>
+                    <p class="display-6 fw-bold text-success">{{ doctors_count }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Appointments</h6>
+                    <p class="display-6 fw-bold text-info">{{ appointments_count }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Billing</h6>
+                    <p class="display-6 fw-bold text-danger">${{ billing_total }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card p-3 shadow-sm border-0 rounded-4">
+                <h6 class="card-title">Appointments per Month</h6>
+                <canvas id="appointmentsChart"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card p-3 shadow-sm border-0 rounded-4">
+                <h6 class="card-title">Revenue Trend</h6>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Appointments Chart
+        const appointmentsCtx = document.getElementById('appointmentsChart').getContext('2d');
+        new Chart(appointmentsCtx, {
+            type: 'line',
+            data: {
+                labels: {{ appointments_months|safe }},
+                datasets: [{
+                    label: 'Appointments',
+                    data: {{ appointments_data|safe }},
+                    borderColor: '#0096c7',
+                    backgroundColor: 'rgba(0,150,199,0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ revenue_months|safe }},
+                datasets: [{
+                    label: 'Revenue ($)',
+                    data: {{ revenue_data|safe }},
+                    backgroundColor: '#38b000'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

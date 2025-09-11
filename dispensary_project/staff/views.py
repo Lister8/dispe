@@ -1,8 +1,11 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth import authenticate, login
 from django.contrib import messages
-from .models import Staff
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.shortcuts import render, redirect, get_object_or_404
+
 from .forms import StaffForm
+from .models import Staff
+
 
 def is_admin(user):
     """
@@ -10,6 +13,7 @@ def is_admin(user):
     This helper function is used by the user_passes_test decorator.
     """
     return user.is_authenticated and user.profile.role == 'admin'
+
 
 @login_required
 @user_passes_test(is_admin)
@@ -20,6 +24,7 @@ def staff_list(request):
     """
     staff_members = Staff.objects.all().order_by('name')
     return render(request, 'staff/staff_list.html', {'staff_members': staff_members})
+
 
 @login_required
 @user_passes_test(is_admin)
@@ -38,6 +43,7 @@ def staff_create(request):
         form = StaffForm()
     return render(request, 'staff/staff_create.html', {'form': form})
 
+
 @login_required
 @user_passes_test(is_admin)
 def staff_detail(request, pk):
@@ -46,6 +52,7 @@ def staff_detail(request, pk):
     """
     staff_member = get_object_or_404(Staff, pk=pk)
     return render(request, 'staff/staff_detail.html', {'staff_member': staff_member})
+
 
 @login_required
 @user_passes_test(is_admin)
@@ -64,3 +71,16 @@ def staff_update(request, pk):
     else:
         form = StaffForm(instance=staff_member)
     return render(request, 'staff/staff_update.html', {'form': form})
+
+
+def staff_login(request):
+    if request.method == 'POST':
+        username = request.POST['username']
+        password = request.POST['password']
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect('dashboard_analytics')  # or your desired page
+        else:
+            messages.error(request, "Invalid credentials")
+    return render(request, 'registration/login.html')

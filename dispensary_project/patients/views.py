@@ -4,6 +4,8 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from .forms import UserRegistrationForm, PatientForm
 from .models import Patient, Profile
+from django.contrib.auth.forms import UserCreationForm
+from patients.forms import PatientForm
 
 def register_view(request):
     """Handles new user registration and profile creation."""
@@ -19,7 +21,7 @@ def register_view(request):
             return redirect('dashboard')
     else:
         form = UserRegistrationForm()
-    return render(request, 'patients/register.html', {'form': form})
+    return render(request, 'patients/templates/register.html', {'form': form})
 
 def login_view(request):
     """Handles user login and redirects to the appropriate dashboard."""
@@ -34,8 +36,8 @@ def login_view(request):
             return redirect('dashboard')
     else:
         form = AuthenticationForm()
-    
-    return render(request, 'patients/login.html', {'form': form})
+
+    return render(request, '/login.html', {'form': form})
 
 @login_required
 def logout_view(request):
@@ -57,13 +59,13 @@ def dashboard_view(request):
         # Staff specific data
         context['patients'] = Patient.objects.all()
 
-    return render(request, 'patients/dashboard.html', context)
+    return render(request, 'dashboard.html', context)
 
 @login_required
 def patient_list_view(request):
     """Displays a list of all patients."""
     patients = Patient.objects.all()
-    return render(request, 'patients/patient_list.html', {'patients': patients})
+    return render(request, 'patients/templates/patient_list.html', {'patients': patients})
 
 @login_required
 def patient_create_view(request):
@@ -72,16 +74,16 @@ def patient_create_view(request):
         form = PatientForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('patient_list_view')
+            return redirect('patients/templates/patient_list.html')
     else:
         form = PatientForm()
-    return render(request, 'patients/patient_create.html', {'form': form})
+    return render(request, 'patients/templates/patient_create.html', {'form': form})
 
 @login_required
 def patient_detail_view(request, pk):
     """Displays the details of a single patient."""
     patient = get_object_or_404(Patient, pk=pk)
-    return render(request, 'patients/patient_detail.html', {'patient': patient})
+    return render(request, 'patients/templates/patient_detail.html', {'patient': patient})
 
 @login_required
 def patient_update_view(request, pk):
@@ -91,28 +93,28 @@ def patient_update_view(request, pk):
         form = PatientForm(request.POST, instance=patient)
         if form.is_valid():
             form.save()
-            return redirect('patient_detail_view', pk=patient.pk)
+            return redirect('patients/templates/patient_detail.html', pk=patient.pk)
     else:
         form = PatientForm(instance=patient)
-    return render(request, 'patients/patient_update.html', {'form': form})
+    return render(request, 'patients/templates/patient_update.html', {'form': form})
 
 def patient_list(request):
     patients = Patient.objects.all()
-    return render(request, 'patients/patient_list.html', {'patients': patients})
+    return render(request, 'templates/patient_list.html', {'patients': patients})
 
 def patient_detail(request, pk):
     patient = get_object_or_404(Patient, pk=pk)
-    return render(request, 'patients/patient_detail.html', {'patient': patient})
+    return render(request, 'patients/templates/patient_detail.html', {'patient': patient})
 
 def patient_create(request):
     if request.method == 'POST':
         form = PatientForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('patient_list')
+            return redirect('patients/templates/patient_list.html')
     else:
         form = PatientForm()
-    return render(request, 'patients/patient_create.html', {'form': form})
+    return render(request, 'patients/templates/patient_create.html', {'form': form})
 
 def patient_update(request, pk):
     patient = get_object_or_404(Patient, pk=pk)
@@ -120,7 +122,7 @@ def patient_update(request, pk):
         form = PatientForm(request.POST, instance=patient)
         if form.is_valid():
             form.save()
-            return redirect('patient_detail', pk=pk)
+            return redirect('patients/templates/patient_detail.html', pk=pk)
     else:
         form = PatientForm(instance=patient)
-    return render(request, 'patients/patient_update.html', {'form': form, 'patient': patient})
+    return render(request, 'patients/templates/patient_update.html', {'form': form, 'patient': patient})
