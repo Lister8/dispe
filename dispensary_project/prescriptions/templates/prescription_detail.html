@@ -1,14 +1,19 @@
 {% extends "base.html" %}
+{% block title %}Prescription Details | Harmony Hospital{% endblock %}
 {% block content %}
-<h2>Prescription Details</h2>
-<ul>
-    <li>ID: {{ prescription.id }}</li>
-    <li>Patient: {{ prescription.patient }}</li>
-    <li>Doctor: {{ prescription.doctor }}</li>
-    <li>Medication: {{ prescription.medication }}</li>
-    <li>Dosage: {{ prescription.dosage }}</li>
-    <li>Date Issued: {{ prescription.date_issued }}</li>
-    <li>Status: {{ prescription.status }}</li>
-</ul>
-<a href="{% url 'prescription_list' %}">Back to Prescription List</a>
+<div class="container py-4">
+    <div class="card shadow rounded">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Prescription for {{ prescription.patient }}</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Doctor:</strong> {{ prescription.doctor }}</p>
+            <p><strong>Date:</strong> {{ prescription.date|date:"M d, Y" }}</p>
+            <p><strong>Medications:</strong> {{ prescription.medications }}</p>
+            <p><strong>Instructions:</strong> {{ prescription.instructions }}</p>
+            <a href="{% url 'prescription_update' prescription.pk %}" class="btn btn-success rounded-pill">Edit</a>
+            <a href="{% url 'prescription_list' %}" class="btn btn-outline-secondary rounded-pill">Back to List</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

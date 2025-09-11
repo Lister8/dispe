@@ -1,12 +1,24 @@
 {% extends "base.html" %}
+{% block title %}Invoice Details | Harmony Hospital{% endblock %}
 {% block content %}
-<h2>Invoice Details</h2>
-<ul>
-    <li>ID: {{ invoice.id }}</li>
-    <li>Customer: {{ invoice.customer }}</li>
-    <li>Amount: {{ invoice.amount }}</li>
-    <li>Date: {{ invoice.date }}</li>
-    <li>Status: {{ invoice.status }}</li>
-</ul>
-<a href="{% url 'invoice_list' %}">Back to Invoice List</a>
+<div class="container py-4">
+    <div class="card shadow rounded">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Invoice #{{ invoice.id }}</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Patient:</strong> {{ invoice.patient }}</p>
+            <p><strong>Date:</strong> {{ invoice.date|date:"M d, Y" }}</p>
+            <p><strong>Amount:</strong> ${{ invoice.amount }}</p>
+            <p><strong>Status:</strong>
+                {% if invoice.paid %}
+                    <span class="badge bg-success">Paid</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+            </p>
+            <a href="{% url 'invoice_list' %}" class="btn btn-outline-secondary rounded-pill">Back to List</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

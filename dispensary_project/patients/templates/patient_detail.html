@@ -1,15 +1,19 @@
-{% extends 'base.html' %}
-{% block title %}Patient Detail{% endblock %}
+{% extends "base.html" %}
+{% block title %}Patient Details | Harmony Hospital{% endblock %}
 {% block content %}
-<div class="flex flex-col items-center p-8 bg-white rounded-lg shadow-lg max-w-2xl mx-auto mt-10">
-    <h2 class="text-3xl font-bold mb-4 text-gray-800">{{ patient.name }}</h2>
-    <div class="w-full space-y-4">
-        <p class="text-lg"><span class="font-semibold text-gray-600">Email:</span> {{ patient.email }}</p>
-        <p class="text-lg"><span class="font-semibold text-gray-600">Date of Birth:</span> {{ patient.date_of_birth }}</p>
-    </div>
-    <div class="mt-8 flex space-x-4">
-        <a href="{% url 'patient_update_view' patient.pk %}" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-md transition-colors">Edit</a>
-        <a href="{% url 'patient_list_view' %}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-6 rounded-md transition-colors">Back to list</a>
+<div class="container py-4">
+    <div class="card shadow rounded">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">{{ patient.name }}</h3>
+        </div>
+        <div class="card-body">
+            <p><strong>Gender:</strong> {{ patient.gender }}</p>
+            <p><strong>Age:</strong> {{ patient.age }}</p>
+            <p><strong>Contact:</strong> {{ patient.contact }}</p>
+            <p><strong>Address:</strong> {{ patient.address }}</p>
+            <a href="{% url 'patient_update' patient.pk %}" class="btn btn-success rounded-pill">Edit</a>
+            <a href="{% url 'patient_list' %}" class="btn btn-outline-secondary rounded-pill">Back to List</a>
+        </div>
     </div>
 </div>
 {% endblock %}

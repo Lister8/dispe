@@ -3,146 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Dispensary Management System{% endblock %}</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        'hospital-blue': '#4a90e2',
-                        'light-blue': '#e8f2fe',
-                        'teal': '#2a9d8f',
-                        'dark-gray': '#333333',
-                        'medium-gray': '#6b7280',
-                        'light-gray': '#f3f4f6',
-                        'white-translucent': 'rgba(255, 255, 255, 0.9)',
-                    },
-                }
-            }
-        }
-    </script>
+    <title>{% block title %}Hospital Management System{% endblock %}</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        .container { max-width: 1400px; }
-        .main-content { transition: margin-left 0.3s ease-in-out; }
-        .nav-item { position: relative; }
-        .nav-item::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -5px;
-            width: 0;
-            height: 2px;
-            background-color: #4a90e2;
-            transition: width 0.3s ease-in-out;
-        }
-        .nav-item:hover::after, .nav-item.active::after { width: 100%; }
+        body { font-family: 'Poppins', sans-serif; }
     </style>
 </head>
-<body class="bg-light-gray font-sans">
-
-    <!-- Sidebar -->
-    <div id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-white shadow-lg transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out z-50">
-        <div class="p-6 border-b border-light-gray">
-            <h2 class="text-xl font-bold text-dark-gray">Menu</h2>
-        </div>
-        <nav class="flex flex-col p-4 space-y-2">
-            {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}" class="flex items-center space-x-2 p-3 text-medium-gray hover:bg-light-blue hover:text-hospital-blue rounded-lg transition-colors nav-item">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                    <span>Dashboard</span>
-                </a>
-                <a href="{% url 'patient_list' %}" class="flex items-center space-x-2 p-3 text-medium-gray hover:bg-light-blue hover:text-hospital-blue rounded-lg transition-colors nav-item">
-                    <span>Patients</span>
-                </a>
-                <a href="{% url 'item_list' %}" class="flex items-center space-x-2 p-3 text-medium-gray hover:bg-light-blue hover:text-hospital-blue rounded-lg transition-colors nav-item">
-                    <span>Inventory</span>
-                </a>
-                <a href="{% url 'prescription_list' %}" class="flex items-center space-x-2 p-3 text-medium-gray hover:bg-light-blue hover:text-hospital-blue rounded-lg transition-colors nav-item">
-                    <span>Prescriptions</span>
-                </a>
-                <a href="{% url 'invoice_list' %}" class="flex items-center space-x-2 p-3 text-medium-gray hover:bg-light-blue hover:text-hospital-blue rounded-lg transition-colors nav-item">
-                    <span>Billing</span>
-                </a>
-                <a href="{% url 'staff_list' %}" class="flex items-center space-x-2 p-3 text-medium-gray hover:bg-light-blue hover:text-hospital-blue rounded-lg transition-colors nav-item">
-                    <span>Staff</span>
-                </a>
-            {% endif %}
-        </nav>
-    </div>
-
-    <!-- Main Content -->
-    <div id="main-content" class="main-content md:ml-64 p-4 min-h-screen">
-        <!-- Top Navigation Bar -->
-        <header class="bg-white shadow-sm p-4 rounded-lg flex justify-between items-center mb-6">
-            <div class="flex items-center space-x-4">
-                <!-- Sidebar toggle button for mobile -->
-                <button id="sidebar-toggle" class="md:hidden p-2 rounded-lg hover:bg-light-gray transition-colors">
-                    <svg class="w-6 h-6 text-medium-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                </button>
-                <div class="flex items-center space-x-2">
-                    <svg class="w-8 h-8 text-hospital-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.793 2.232a.5.5 0 00-.586 0L2.232 9.793a.5.5 0 000 .586l7.793 7.793a.5.5 0 00.586 0l7.793-7.793a.5.5 0 000-.586L10.207 2.232z" clip-rule="evenodd"></path></svg>
-                    <span class="text-xl font-bold text-dark-gray">Dispensary Project</span>
-                </div>
+<body class="bg-light">
+    <!-- Loader Spinner -->
+    <div id="loader" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:2000;background:rgba(255,255,255,0.7);">
+        <div class="d-flex justify-content-center align-items-center" style="height:100vh;">
+            <div class="spinner-border text-primary" style="width:4rem;height:4rem;" role="status">
+                <span class="visually-hidden">Loading...</span>
             </div>
-            <nav class="hidden md:flex items-center space-x-6 text-dark-gray font-medium">
-                {% if user.is_authenticated %}
-                    <span class="text-medium-gray">Welcome, {{ user.username }}</span>
-                    <a href="{% url 'logout' %}" class="nav-item">Logout</a>
-                {% else %}
-                    <a href="{% url 'login' %}" class="nav-item">Login</a>
-                    <a href="{% url 'register' %}" class="nav-item">Register</a>
-                {% endif %}
-            </nav>
-        </header>
-
-        <!-- Django Messages -->
-        {% if messages %}
-        <div class="mb-4">
-            {% for message in messages %}
-                <div class="bg-teal text-white p-4 rounded-lg shadow-md mb-2">
-                    {{ message }}
-                </div>
-            {% endfor %}
         </div>
-        {% endif %}
-
-        <!-- Main Content Block -->
-        <div class="bg-white p-6 rounded-lg shadow-md">
-            {% block content %}
-            {% endblock %}
-        </div>
-
-        <!-- Footer -->
-        <footer class="text-center text-medium-gray text-sm py-4 mt-6">
-            &copy; {% now "Y" %} Dispensary Project. All rights reserved.
-        </footer>
     </div>
-
-    <!-- Sidebar Toggle Script -->
     <script>
-        const sidebar = document.getElementById('sidebar');
-        const mainContent = document.getElementById('main-content');
-        const toggleButton = document.getElementById('sidebar-toggle');
-        if (toggleButton) {
-            toggleButton.addEventListener('click', () => {
-                if (sidebar.classList.contains('-translate-x-full')) {
-                    sidebar.classList.remove('-translate-x-full');
-                    mainContent.classList.remove('md:ml-64');
-                } else {
-                    sidebar.classList.add('-translate-x-full');
-                    mainContent.classList.add('md:ml-64');
-                }
+        // Show loader on form submit
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('form').forEach(function(form) {
+                form.addEventListener('submit', function() {
+                    document.getElementById('loader').style.display = 'block';
+                });
             });
-        }
+        });
     </script>
+    <!-- AJAX Loader Spinner -->
+    <div id="ajax-loader" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:3000;background:rgba(255,255,255,0.7);">
+        <div class="d-flex justify-content-center align-items-center" style="height:100vh;">
+            <div class="spinner-border text-primary" style="width:4rem;height:4rem;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Show loader on AJAX start, hide on AJAX complete
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.jQuery) {
+                $(document).ajaxStart(function() {
+                    document.getElementById('ajax-loader').style.display = 'block';
+                }).ajaxStop(function() {
+                    document.getElementById('ajax-loader').style.display = 'none';
+                });
+            }
+        });
+    </script>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-primary" href="{% url 'dashboard' %}">Harmony Hospital</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><span class="nav-link">Hi, {{ user.username }}</span></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Sign In</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar and Content -->
+    <div class="container-fluid" style="padding-top: 70px;">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse shadow-sm">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-house"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'patient_list' %}"><i class="bi bi-people"></i> Patients</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'staff_list' %}"><i class="bi bi-person-badge"></i> Staff</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'item_list' %}"><i class="bi bi-box-seam"></i> Inventory</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'prescription_list' %}"><i class="bi bi-file-earmark-medical"></i> Prescriptions</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'invoice_list' %}"><i class="bi bi-receipt"></i> Billing</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                {% if messages %}
+                    <div class="mt-3">
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-pill shadow-sm" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3 bg-white border-top text-center text-muted">
+        <div class="container">
+            &copy; {% now "Y" %} Harmony Hospital. All rights reserved.
+        </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

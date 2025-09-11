@@ -1,81 +1,84 @@
 {% extends "base.html" %}
-
-{% block title %}Welcome | Dispensary Management System{% endblock %}
-
+{% block title %}Dashboard | Harmony Hospital{% endblock %}
 {% block content %}
-<div class="flex flex-col items-center justify-center min-h-[70vh] bg-light-gray">
-    <div class="w-full max-w-5xl bg-white p-10 rounded-xl shadow-lg">
-        <div class="flex flex-col md:flex-row items-center mb-8">
-            <div class="flex-1 mb-6 md:mb-0 md:mr-8">
-                <h1 class="text-5xl font-extrabold text-hospital-blue mb-4">Welcome to Harmony General Hospital</h1>
-                <p class="text-lg text-medium-gray mb-4">
-                    Harmony General Hospital is a state-of-the-art healthcare facility dedicated to providing exceptional medical care, compassionate service, and innovative solutions for our community. Our team of experienced doctors, nurses, and staff are committed to your well-being, offering a full spectrum of services from emergency care to specialized treatments.
-                </p>
-                <div class="flex flex-wrap gap-4 mt-6">
-                    <a href="{% url 'register' %}" class="bg-hospital-blue text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">Register</a>
-                    <a href="{% url 'login' %}" class="bg-white border border-hospital-blue text-hospital-blue px-6 py-2 rounded-lg font-semibold hover:bg-blue-50 transition">Sign In</a>
+<div class="container py-4">
+    <h1 class="mb-4 fw-bold text-primary">Dashboard</h1>
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Patients</h5>
+                    <p class="display-6 fw-bold text-primary">120</p>
                 </div>
             </div>
-            <div class="flex-1 flex justify-center">
-                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Hospital" class="rounded-lg shadow-lg w-full max-w-xs">
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Doctors</h5>
+                    <p class="display-6 fw-bold text-success">18</p>
+                </div>
             </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
-            <div class="bg-blue-50 rounded-lg p-6 shadow hover:shadow-lg transition">
-                <h2 class="text-2xl font-bold text-hospital-blue mb-2">Our Services</h2>
-                <ul class="list-disc list-inside text-medium-gray">
-                    <li>24/7 Emergency Care</li>
-                    <li>Outpatient & Inpatient Services</li>
-                    <li>Pharmacy & Laboratory</li>
-                    <li>Specialist Consultations</li>
-                    <li>Maternity & Pediatrics</li>
-                    <li>Radiology & Imaging</li>
-                </ul>
-            </div>
-            <div class="bg-green-50 rounded-lg p-6 shadow hover:shadow-lg transition">
-                <h2 class="text-2xl font-bold text-green-700 mb-2">Why Choose Us?</h2>
-                <ul class="list-disc list-inside text-medium-gray">
-                    <li>Experienced Medical Team</li>
-                    <li>Modern Facilities</li>
-                    <li>Patient-Centered Approach</li>
-                    <li>Affordable Care</li>
-                    <li>Community Outreach</li>
-                </ul>
-            </div>
-            <div class="bg-yellow-50 rounded-lg p-6 shadow hover:shadow-lg transition">
-                <h2 class="text-2xl font-bold text-yellow-700 mb-2">Contact & Location</h2>
-                <p class="text-medium-gray mb-2">
-                    <strong>Address:</strong> 123 Wellness Ave, City Center, Country
-                </p>
-                <p class="text-medium-gray mb-2">
-                    <strong>Phone:</strong> +123 456 7890
-                </p>
-                <p class="text-medium-gray mb-2">
-                    <strong>Email:</strong> info@harmonyhospital.com
-                </p>
-                <a href="https://maps.google.com" target="_blank" class="text-hospital-blue hover:underline">View on Map</a>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Appointments</h5>
+                    <p class="display-6 fw-bold text-info">45</p>
+                </div>
             </div>
         </div>
-        <div class="mt-12 text-center">
-            <h2 class="text-2xl font-bold text-hospital-blue mb-4">Quick Access</h2>
-            <div class="flex flex-wrap justify-center gap-6">
-                <a href="{% url 'patient_list' %}" class="block bg-blue-100 hover:bg-blue-200 rounded-lg p-6 text-center font-semibold text-blue-800 shadow transition w-40">
-                    Patients
-                </a>
-                <a href="{% url 'item_list' %}" class="block bg-green-100 hover:bg-green-200 rounded-lg p-6 text-center font-semibold text-green-800 shadow transition w-40">
-                    Inventory
-                </a>
-                <a href="{% url 'invoice_list' %}" class="block bg-yellow-100 hover:bg-yellow-200 rounded-lg p-6 text-center font-semibold text-yellow-800 shadow transition w-40">
-                    Billing
-                </a>
-                <a href="{% url 'prescription_list' %}" class="block bg-purple-100 hover:bg-purple-200 rounded-lg p-6 text-center font-semibold text-purple-800 shadow transition w-40">
-                    Prescriptions
-                </a>
-                <a href="{% url 'staff_list' %}" class="block bg-pink-100 hover:bg-pink-200 rounded-lg p-6 text-center font-semibold text-pink-800 shadow transition w-40">
-                    Staff
-                </a>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Billing</h5>
+                    <p class="display-6 fw-bold text-danger">$12,300</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card p-3">
+                <h5 class="card-title">Appointments per Month</h5>
+                <canvas id="appointmentsChart"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card p-3">
+                <h5 class="card-title">Revenue Trend</h5>
+                <canvas id="revenueChart"></canvas>
             </div>
         </div>
     </div>
 </div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    new Chart(document.getElementById('appointmentsChart'), {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Appointments',
+                data: [30, 45, 28, 60, 50, 70],
+                borderColor: '#0096c7',
+                backgroundColor: 'rgba(0,150,199,0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        }
+    });
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Revenue ($)',
+                data: [2000, 2500, 1800, 3000, 2700, 4300],
+                backgroundColor: '#38b000'
+            }]
+        }
+    });
+});
+</script>
 {% endblock %}

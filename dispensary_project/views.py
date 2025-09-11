@@ -1,7 +1,8 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
-from patients.models import Profile
-from .forms import CustomUserCreationForm
+from django.contrib import messages
+from patients.models import Profile, Patient
+from .forms import CustomUserCreationForm, PatientForm
 
 
 def dashboard(request):
@@ -22,4 +23,42 @@ def register(request):
     else:
         form = CustomUserCreationForm()
     return render(request, 'registration/register.html', {'form': form})
+
+
+def patient_create(request):
+    if request.method == 'POST':
+        form = PatientForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Patient added successfully!")
+            return redirect('patient_list')
+        else:
+            messages.error(request, "Please correct the errors below.")
+    else:
+        form = PatientForm()
+    return render(request, 'patient_create.html', {'form': form})
+
+
+def patient_update(request, pk):
+    patient = get_object_or_404(Patient, pk=pk)
+    if request.method == 'POST':
+        form = PatientForm(request.POST, instance=patient)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Patient updated successfully!")
+            return redirect('patient_list')
+        else:
+            messages.error(request, "Please correct the errors below.")
+    else:
+        form = PatientForm(instance=patient)
+    return render(request, 'patient_create.html', {'form': form})
+
+
+def patient_delete(request, pk):
+    patient = get_object_or_404(Patient, pk=pk)
+    if request.method == 'POST':
+        patient.delete()
+        messages.warning(request, "Patient deleted.")
+        return redirect('patient_list')
+    return render(request, 'patient_confirm_delete.html', {'patient': patient})
 

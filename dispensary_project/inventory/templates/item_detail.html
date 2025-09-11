@@ -1,11 +1,19 @@
 {% extends "base.html" %}
+{% block title %}Item Details | Harmony Hospital{% endblock %}
 {% block content %}
-<h2>Item Details</h2>
-<ul>
-    <li>Name: {{ item.name }}</li>
-    <li>Description: {{ item.description }}</li>
-    <li>Quantity: {{ item.quantity }}</li>
-    <li>Price: {{ item.price }}</li>
-</ul>
-<a href="{% url 'inventory:item_list' %}">Back to Item List</a>
+<div class="container py-4">
+    <div class="card shadow rounded">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">{{ item.name }}</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Category:</strong> {{ item.category }}</p>
+            <p><strong>Stock:</strong> {{ item.stock }}</p>
+            <p><strong>Unit Price:</strong> ${{ item.unit_price }}</p>
+            <p><strong>Description:</strong> {{ item.description }}</p>
+            <a href="{% url 'item_update' item.pk %}" class="btn btn-success rounded-pill">Edit</a>
+            <a href="{% url 'item_list' %}" class="btn btn-outline-secondary rounded-pill">Back to List</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

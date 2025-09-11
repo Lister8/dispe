@@ -1,11 +1,18 @@
 {% extends "base.html" %}
+{% block title %}Payment Details | Harmony Hospital{% endblock %}
 {% block content %}
-<h2>Payment Details</h2>
-<ul>
-    <li>ID: {{ payment.id }}</li>
-    <li>Invoice: {{ payment.invoice }}</li>
-    <li>Amount: {{ payment.amount }}</li>
-    <li>Date: {{ payment.date }}</li>
-</ul>
-<a href="{% url 'payment_list' %}">Back to Payment List</a>
+<div class="container py-4">
+    <div class="card shadow rounded">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Payment #{{ payment.id }}</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Invoice:</strong> {{ payment.invoice }}</p>
+            <p><strong>Amount:</strong> ${{ payment.amount }}</p>
+            <p><strong>Date:</strong> {{ payment.date|date:"M d, Y" }}</p>
+            <p><strong>Method:</strong> {{ payment.method }}</p>
+            <a href="{% url 'payment_list' %}" class="btn btn-outline-secondary rounded-pill">Back to List</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

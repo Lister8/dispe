@@ -1,12 +1,19 @@
 {% extends "base.html" %}
+{% block title %}Staff Details | Harmony Hospital{% endblock %}
 {% block content %}
-<h2>Staff Details</h2>
-<ul>
-    <li>Name: {{ staff.name }}</li>
-    <li>Role: {{ staff.role }}</li>
-    <li>Email: {{ staff.email }}</li>
-    <li>Phone: {{ staff.phone }}</li>
-    <li>Date Joined: {{ staff.date_joined }}</li>
-</ul>
-<a href="{% url 'staff_list' %}">Back to Staff List</a>
+<div class="container py-4">
+    <div class="card shadow rounded">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">{{ staff.name }}</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Role:</strong> {{ staff.role }}</p>
+            <p><strong>Contact:</strong> {{ staff.contact }}</p>
+            <p><strong>Email:</strong> {{ staff.email }}</p>
+            <p><strong>Address:</strong> {{ staff.address }}</p>
+            <a href="{% url 'staff_update' staff.pk %}" class="btn btn-success rounded-pill">Edit</a>
+            <a href="{% url 'staff_list' %}" class="btn btn-outline-secondary rounded-pill">Back to List</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

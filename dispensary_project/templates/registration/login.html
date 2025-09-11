@@ -1,24 +1,39 @@
 {% extends "base.html" %}
-{% block title %}Login | Dispensary Management System{% endblock %}
+{% load widget_tweaks %}
+{% block title %}Login | Harmony Hospital{% endblock %}
 {% block content %}
-<div class="max-w-md mx-auto bg-white p-8 rounded shadow">
-    <h2 class="text-2xl font-bold mb-6 text-center">Login</h2>
-    {% if form.errors %}
-        <div class="mb-4 text-red-600">
-            Please enter a correct username and password.
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow rounded">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0">Sign In</h3>
+                </div>
+                <div class="card-body">
+                    {% if form.errors %}
+                        <div class="alert alert-danger rounded-pill text-center">
+                            Invalid username or password.
+                        </div>
+                    {% endif %}
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            {{ form.username|add_class:"form-control rounded-pill" }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            {{ form.password|add_class:"form-control rounded-pill" }}
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill">Login</button>
+                    </form>
+                    <div class="mt-3 text-center">
+                        <span class="text-muted">Don't have an account?</span>
+                        <a href="{% url 'register' %}" class="text-primary fw-bold">Register</a>
+                    </div>
+                </div>
+            </div>
         </div>
-    {% endif %}
-    <form method="post" novalidate>
-        {% csrf_token %}
-        <div class="mb-4">
-            {{ form.username.label_tag }}<br>
-            {{ form.username }}
-        </div>
-        <div class="mb-6">
-            {{ form.password.label_tag }}<br>
-            {{ form.password }}
-        </div>
-        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Login</button>
-    </form>
+    </div>
 </div>
 {% endblock %}

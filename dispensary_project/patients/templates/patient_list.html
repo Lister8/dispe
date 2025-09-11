@@ -1,20 +1,48 @@
-{% extends 'base.html' %}
-{% block title %}Patient List{% endblock %}
+{% extends "base.html" %}
+{% block title %}Patients | Harmony Hospital{% endblock %}
 {% block content %}
-<div class="p-8 bg-white rounded-lg shadow-lg max-w-4xl mx-auto mt-10">
-    <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-semibold text-gray-800">Patient List</h2>
-        <a href="{% url 'patient_create_view' %}" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md transition-colors">Add Patient</a>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">Patients</h2>
+        <a href="{% url 'patient_create' %}" class="btn btn-primary rounded-pill">
+            <i class="bi bi-person-plus"></i> Add Patient
+        </a>
     </div>
-    <ul class="space-y-4">
-        {% for patient in patients %}
-        <li class="p-4 bg-gray-50 rounded-lg shadow-sm flex justify-between items-center">
-            <a href="{% url 'patient_detail_view' patient.pk %}" class="text-lg text-blue-600 hover:underline">{{ patient.name }}</a>
-            <span class="text-gray-500">{{ patient.email }}</span>
-        </li>
-        {% empty %}
-        <li class="text-center text-gray-500">No patients found.</li>
-        {% endfor %}
-    </ul>
+    <div class="mb-3">
+        <input type="search" class="form-control rounded-pill" placeholder="Search patients...">
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle shadow-sm rounded">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for patient in patients %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ patient.name }}</td>
+                    <td>{{ patient.gender }}</td>
+                    <td>{{ patient.age }}</td>
+                    <td>{{ patient.contact }}</td>
+                    <td>
+                        <a href="{% url 'patient_detail' patient.pk %}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
+                        <a href="{% url 'patient_update' patient.pk %}" class="btn btn-sm btn-outline-success rounded-pill">Edit</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No patients found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}
