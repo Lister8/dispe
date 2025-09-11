@@ -60,7 +60,7 @@ ROOT_URLCONF = 'dispensary_project.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -129,5 +129,5 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # New authentication settings
 LOGIN_REDIRECT_URL = 'dashboard'
-LOGIN_URL = 'hospital_website'
+LOGIN_URL = 'login'
 LOGOUT_REDIRECT_URL = 'hospital_website'
