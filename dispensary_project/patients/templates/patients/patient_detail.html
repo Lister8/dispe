@@ -11,8 +11,8 @@
             <p><strong>Age:</strong> {{ patient.age }}</p>
             <p><strong>Contact:</strong> {{ patient.contact }}</p>
             <p><strong>Address:</strong> {{ patient.address }}</p>
-            <a href="{% url 'patient_update' patient.pk %}" class="btn btn-success rounded-pill">Edit</a>
-            <a href="{% url 'patient_list' %}" class="btn btn-outline-secondary rounded-pill">Back to List</a>
+            <a href="{% url 'patients:patient_update' patient.pk %}" class="btn btn-success rounded-pill">Edit</a>
+            <a href="{% url 'patients:patient_list' %}" class="btn btn-outline-secondary rounded-pill">Back to List</a>
         </div>
     </div>
 </div>

@@ -5,17 +5,19 @@ from .models import Profile, Patient
 
 # Form for user and profile creation during registration
 class UserRegistrationForm(UserCreationForm):
-    role = forms.ChoiceField(choices=Profile.ROLES, initial='patient')
+    role = forms.ChoiceField(choices=Profile.ROLE_CHOICES, initial='patient')
     email = forms.EmailField(required=True)
     name = forms.CharField(required=True)
-    date_of_birth = forms.DateField(required=True, widget=forms.DateInput(attrs={'type': 'date'}))
+    dob = forms.DateField(required=True, widget=forms.DateInput(attrs={'type': 'date'}))
+    gender = forms.ChoiceField(choices=Patient.GENDER_CHOICES, required=True)
+    contact = forms.CharField(required=False)
+    address = forms.CharField(required=False, widget=forms.Textarea)
 
     @transaction.atomic
     def save(self):
         user = super().save(commit=False)
         user.email = self.cleaned_data['email']
         user.save()
-        
         Profile.objects.create(user=user, role=self.cleaned_data['role'])
 
         # If the user is a patient, also create a Patient record
@@ -23,8 +25,10 @@ class UserRegistrationForm(UserCreationForm):
             Patient.objects.create(
                 user=user,
                 name=self.cleaned_data['name'],
-                email=self.cleaned_data['email'],
-                date_of_birth=self.cleaned_data['date_of_birth']
+                dob=self.cleaned_data['dob'],
+                gender=self.cleaned_data['gender'],
+                contact=self.cleaned_data['contact'],
+                address=self.cleaned_data['address']
             )
         
         return user
@@ -33,7 +37,9 @@ class UserRegistrationForm(UserCreationForm):
 class PatientForm(forms.ModelForm):
     class Meta:
         model = Patient
-        fields = ['name', 'email', 'date_of_birth']
+        fields = ['name', 'dob', 'gender', 'contact', 'address', 'medical_history']
         widgets = {
-            'date_of_birth': forms.DateInput(attrs={'type': 'date'})
+            'dob': forms.DateInput(attrs={'type': 'date'}),
+            'address': forms.Textarea(attrs={'rows': 2}),
+            'medical_history': forms.Textarea(attrs={'rows': 3}),
         }

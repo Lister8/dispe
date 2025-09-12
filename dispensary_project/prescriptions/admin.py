@@ -3,6 +3,6 @@ from .models import Prescription
 
 @admin.register(Prescription)
 class PrescriptionAdmin(admin.ModelAdmin):
-    list_display = ('id', 'patient', 'status')  # Only include fields that exist
-    search_fields = ('patient__name',)
+    list_display = ('patient', 'drug', 'dosage', 'quantity', 'status', 'prescribed_by', 'date_prescribed')
     list_filter = ('status',)
+    search_fields = ('patient__name', 'drug__name')

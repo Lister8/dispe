@@ -1,10 +1,13 @@
 from django.contrib import admin
-# Remove Payment from the import
-# from .models import Payment
+from .models import Invoice, Payment
 
-# Remove PaymentAdmin registration
-# @admin.register(Payment)
-# class PaymentAdmin(admin.ModelAdmin):
-#     list_display = ('id', 'invoice', 'amount', 'date')
-#     search_fields = ('invoice__customer',)
-#     list_filter = ('date',)
+@admin.register(Invoice)
+class InvoiceAdmin(admin.ModelAdmin):
+    list_display = ('patient', 'issued_by', 'total_amount', 'is_paid', 'created_at')
+    list_filter = ('is_paid',)
+    search_fields = ('patient__name',)
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = ('invoice', 'amount_paid', 'payment_date', 'method')
+    list_filter = ('method',)

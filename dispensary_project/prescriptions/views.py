@@ -6,12 +6,22 @@ from .forms import PrescriptionForm
 from patients.models import Patient
 from inventory.models import Item as Drug
 
+# DRF imports
+from rest_framework import viewsets, status
+from rest_framework.response import Response
+from rest_framework.decorators import action
+from .serializers import PrescriptionSerializer
+
 # Helper functions to check user roles for view access
 def is_doctor(user):
-    return user.is_authenticated and user.profile.role == 'staff'
+    return user.is_authenticated and hasattr(user, 'profile') and user.profile.role == 'doctor'
 
 def is_pharmacist(user):
-    return user.is_authenticated and user.profile.role == 'staff'
+    return user.is_authenticated and hasattr(user, 'profile') and user.profile.role == 'pharmacist'
+
+# ---------------------
+# Web Views
+# ---------------------
 
 @login_required
 @user_passes_test(is_doctor)
@@ -85,3 +95,35 @@ def prescription_update(request, pk):
     else:
         form = PrescriptionForm(instance=prescription)
     return render(request, 'prescriptions/prescription_update.html', {'form': form, 'prescription': prescription})
+
+# ---------------------
+# API Views (DRF)
+# ---------------------
+
+class PrescriptionViewSet(viewsets.ModelViewSet):
+    queryset = Prescription.objects.select_related('patient', 'drug', 'prescribed_by').all()
+    serializer_class = PrescriptionSerializer
+
+    @action(detail=True, methods=['post'])
+    def dispense(self, request, pk=None):
+        """API endpoint for pharmacists to dispense a prescription."""
+        prescription = self.get_object()
+        if prescription.status != 'pending':
+            return Response({'error': 'Prescription already dispensed or canceled.'}, status=status.HTTP_400_BAD_REQUEST)
+        drug = prescription.drug
+        if drug.quantity < prescription.quantity:
+            return Response({'error': 'Insufficient stock.'}, status=status.HTTP_400_BAD_REQUEST)
+        # Dispense
+        drug.quantity -= prescription.quantity
+        drug.save()
+        prescription.status = 'dispensed'
+        prescription.date_dispensed = timezone.now()
+        prescription.save()
+        return Response({'status': 'Prescription dispensed.'}, status=status.HTTP_200_OK)
+
+    @action(detail=False, methods=['get'])
+    def pending(self, request):
+        """API endpoint to list all pending prescriptions."""
+        pending = Prescription.objects.filter(status='pending')
+        serializer = self.get_serializer(pending, many=True)
+        return Response(serializer.data)

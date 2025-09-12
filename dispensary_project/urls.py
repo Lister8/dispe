@@ -29,3 +29,10 @@ urlpatterns = [
     path('prescriptions/', include('prescriptions.urls', namespace='prescriptions')),
     path('staff/', include('staff.urls', namespace='staff')),
 ]
+urlpatterns += [
+    path('api/patients/', include('patients.api_urls')),
+    path('api/billing/', include('billing.api_urls')),
+    path('api/inventory/', include('inventory.api_urls')),
+    path('api/prescriptions/', include('prescriptions.api_urls')),
+    path('api/staff/', include('staff.api_urls')),
+]
