@@ -4,7 +4,7 @@
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold text-primary">Patients</h2>
-        <a href="{% url 'patient_create' %}" class="btn btn-primary rounded-pill">
+        <a href="{% url 'patients:patient_create' %}" class="btn btn-primary rounded-pill">
             <i class="bi bi-person-plus"></i> Add Patient
         </a>
     </div>
@@ -32,8 +32,8 @@
                     <td>{{ patient.age }}</td>
                     <td>{{ patient.contact }}</td>
                     <td>
-                        <a href="{% url 'patient_detail' patient.pk %}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
-                        <a href="{% url 'patient_update' patient.pk %}" class="btn btn-sm btn-outline-success rounded-pill">Edit</a>
+                        <a href="{% url 'patients:patient_detail' patient.pk %}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
+                        <a href="{% url 'patients:patient_update' patient.pk %}" class="btn btn-sm btn-outline-success rounded-pill">Edit</a>
                     </td>
                 </tr>
                 {% empty %}

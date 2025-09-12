@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | Harmony Hospital{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4 fw-bold text-primary">Admin Dashboard</h1>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Staff Management</h5>
+                    <p class="card-text">Add, update, or remove staff members.</p>
+                    <a href="{% url 'staff:staff_list' %}" class="btn btn-outline-success rounded-pill">Manage Staff</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title text-info">Billing & Reports</h5>
+                    <p class="card-text">View billing information and generate reports.</p>
+                    <a href="{% url 'billing:invoice_list' %}" class="btn btn-outline-info rounded-pill">Billing</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">System Analytics</h5>
+                    <p class="card-text">Access analytics and system-wide statistics.</p>
+                    <a href="{% url 'dashboard_analytics' %}" class="btn btn-outline-danger rounded-pill">Analytics</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -24,7 +24,7 @@
                     <td>{{ payment.date|date:"M d, Y" }}</td>
                     <td>{{ payment.method }}</td>
                     <td>
-                        <a href="{% url 'payment_detail' payment.pk %}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
+                        <a href="{% url 'billing:payment_detail' payment.pk %}" class="btn btn-sm btn-outline-primary rounded-pill">View Payment</a>
                     </td>
                 </tr>
                 {% empty %}

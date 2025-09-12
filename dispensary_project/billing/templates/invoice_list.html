@@ -4,7 +4,7 @@
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold text-primary">Invoices</h2>
-        <a href="{% url 'invoice_create' %}" class="btn btn-primary rounded-pill">
+        <a href="{% url 'billing:invoice_create' %}" class="btn btn-primary rounded-pill">
             <i class="bi bi-file-earmark-plus"></i> New Invoice
         </a>
     </div>
@@ -38,7 +38,7 @@
                         {% endif %}
                     </td>
                     <td>
-                        <a href="{% url 'invoice_detail' invoice.pk %}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
+                        <a href="{% url 'billing:invoice_detail' invoice.pk %}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
                     </td>
                 </tr>
                 {% empty %}

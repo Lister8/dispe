@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard | Harmony Hospital{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4 fw-bold text-primary">Doctor Dashboard</h1>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Today's Appointments</h5>
+                    <p class="card-text">View and manage your scheduled appointments for today.</p>
+                    <a href="{% url 'patients:patient_list' %}" class="btn btn-outline-primary rounded-pill">View Patients</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title text-info">Prescriptions</h5>
+                    <p class="card-text">Create and review prescriptions for your patients.</p>
+                    <a href="{% url 'prescriptions:prescription_list' %}" class="btn btn-outline-info rounded-pill">Manage Prescriptions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -84,3 +84,27 @@ def staff_login(request):
         else:
             messages.error(request, "Invalid credentials")
     return render(request, 'registration/login.html')
+
+
+@login_required('doctor', 'nurse', 'admin')
+def dashboard_analytics(request):
+    # Any logged-in user can access
+    return render(request, 'dashboard_analytics.html')
+
+
+@role_required('doctor')
+def doctor_dashboard(request):
+    # Only doctors can access
+    return render(request, 'staff/doctor_dashboard.html')
+
+
+@role_required('nurse')
+def nurse_dashboard(request):
+    # Only nurses can access
+    return render(request, 'staff/nurse_dashboard.html')
+
+
+@user_passes_test(lambda u: u.is_superuser)
+def admin_dashboard(request):
+    # Only superusers (admin) can access
+    return render(request, 'staff/admin_dashboard.html')

@@ -30,7 +30,7 @@
                         {% endif %}
                     </td>
                     <td>
-                        <a href="{% url 'stock_update' stock.pk %}" class="btn btn-sm btn-outline-success rounded-pill">Update</a>
+                        <a href="{% url 'inventory:stock_update' stock.pk %}" class="btn btn-sm btn-outline-success rounded-pill">Update Stock</a>
                     </td>
                 </tr>
                 {% empty %}

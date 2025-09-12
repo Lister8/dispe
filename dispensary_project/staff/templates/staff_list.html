@@ -4,7 +4,7 @@
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold text-primary">Staff</h2>
-        <a href="{% url 'staff_create' %}" class="btn btn-primary rounded-pill">
+        <a href="{% url 'staff:staff_create' %}" class="btn btn-primary rounded-pill">
             <i class="bi bi-person-plus"></i> Add Staff
         </a>
     </div>
@@ -32,8 +32,8 @@
                     <td>{{ staff.contact }}</td>
                     <td>{{ staff.email }}</td>
                     <td>
-                        <a href="{% url 'staff_detail' staff.pk %}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
-                        <a href="{% url 'staff_update' staff.pk %}" class="btn btn-sm btn-outline-success rounded-pill">Edit</a>
+                        <a href="{% url 'staff:staff_detail' staff.pk %}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
+                        <a href="{% url 'staff:staff_update' staff.pk %}" class="btn btn-sm btn-outline-success rounded-pill">Edit</a>
                     </td>
                 </tr>
                 {% empty %}
